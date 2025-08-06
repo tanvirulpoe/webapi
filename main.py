@@ -184,4 +184,8 @@ def show_log():
 
 if __name__ == "__main__":
     import uvicorn
+    print("🚀 Starting Azure Event Grid Frontend Interface...")
+    print("📊 Backend API will be available at: http://0.0.0.0:8000")
+    print("🌐 Frontend will be available at: http://0.0.0.0:8000")
+    print("📖 API Documentation at: http://0.0.0.0:8000/docs")
     uvicorn.run(app, host="0.0.0.0", port=8000)
