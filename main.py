@@ -125,11 +125,13 @@ async def health_check():
 
 # Mount static files (for serving the frontend)
 try:
-    app.mount("/static", StaticFiles(directory="frontend/build"), name="static")
-except:
+    app.mount("/static", StaticFiles(directory="frontend/build/static"), name="static")
+    app.mount("/", StaticFiles(directory="frontend/build", html=True), name="frontend")
+except Exception as e:
+    print(f"Could not mount static files: {e}")
     pass  # Frontend might not be built yet
 
-@app.get("/", response_class=HTMLResponse)
+@app.get("/fallback", response_class=HTMLResponse)
 def show_log():
     """Simple HTML interface (fallback)"""
     html = """
